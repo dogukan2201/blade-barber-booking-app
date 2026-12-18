@@ -1,50 +1,85 @@
-# Welcome to your Expo app 👋
+<div align="center">
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+# Blade — Barber Booking App
 
-## Get started
+**A mobile app for booking barber appointments, with separate experiences for customers and barbers.**
 
-1. Install dependencies
+![Expo](https://img.shields.io/badge/Expo_SDK_52-000020?style=flat-square&logo=expo&logoColor=white)
+![React Native](https://img.shields.io/badge/React_Native-20232A?style=flat-square&logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![NativeWind](https://img.shields.io/badge/NativeWind-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
+![Clerk](https://img.shields.io/badge/Clerk_Auth-6C47FF?style=flat-square&logo=clerk&logoColor=white)
 
-   ```bash
-   npm install
-   ```
+</div>
 
-2. Start the app
+---
 
-   ```bash
-    npx expo start
-   ```
+## Overview
 
-In the output, you'll find options to open the app in a
+Blade lets customers find a barber, browse hairstyles and book an appointment in a few taps. Barbers get their own app area to manage the day's schedule and incoming appointments. The app is built with Expo Router and uses role-based route groups for the two user types.
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## Features
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+**Customers**
+- Onboarding and sign-in / sign-up with Clerk
+- Home screen with quick access and popular barbers
+- Barber list with filters (price, experience, location, specialty)
+- Hairstyle catalog by category
+- Barber detail page and appointment booking
 
-## Get a fresh project
+**Barbers**
+- Daily program and summary cards on the home screen
+- Appointment calendar with date selector, search and status filters
+- Create appointments manually
+- Profile and showcase (presentation) screens
 
-When you're ready, run:
+## Tech Stack
 
-```bash
-npm run reset-project
+| Area | Tools |
+| --- | --- |
+| Framework | Expo SDK 52, React Native 0.76, Expo Router |
+| Language | TypeScript |
+| Styling | NativeWind (Tailwind CSS), Moti, Reanimated |
+| Auth | Clerk (`@clerk/clerk-expo`) + Expo Secure Store |
+| UI | React Native Calendars, date pickers, modals, Swiper |
+
+## Project Structure
+
+```
+app/
+├── (auth)/                 # welcome, sign-in, sign-up
+└── (root)/
+    ├── (customer)/(tabs)/  # home, barbers, catalog, profile
+    ├── (customer)/[id].tsx # barber detail
+    └── (barbers)/(tabs)/   # home, appointment, presentation, profile
+components/                 # Barber, Customer, Profile and common components
+constants/                  # Sample data and option lists
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## Getting Started
 
-## Learn more
+```bash
+git clone https://github.com/dogukan2201/BladeMobileApp.git blade-barber-booking-app
+cd blade-barber-booking-app
+npm install
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+Create a `.env` file in the project root:
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+```env
+EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY=your_clerk_publishable_key
+```
 
-## Join the community
+Then start the app:
 
-Join our community of developers creating universal apps.
+```bash
+npx expo start
+```
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Open it in Expo Go, an Android emulator or an iOS simulator.
+
+> Barbers, services and appointments currently come from sample data in `constants/`.
+
+## Author
+
+**Doğukan Öztürk** · [dogukanozturk.net](https://www.dogukanozturk.net) · [LinkedIn](https://www.linkedin.com/in/dogukan-ozturk-862497221/)
